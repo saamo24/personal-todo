@@ -50,11 +50,11 @@ class UserService:
         # Generate tokens
         access_token_expires = timedelta(minutes=30)
         access_token = create_access_token(
-            data={"sub": user.username, "user_id": user.id},
+            data={"sub": user.username, "user_id": str(user.id)},
             expires_delta=access_token_expires,
         )
         refresh_token = create_refresh_token(
-            data={"sub": user.username, "user_id": user.id}
+            data={"sub": user.username, "user_id": str(user.id)}
         )
         return UserLoginResponse(
             access_token=access_token,

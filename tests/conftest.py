@@ -80,6 +80,7 @@ def status_codes():
     return {
         "OK": 200,
         "CREATED": 201,
+        "NO_CONTENT": 204,
         "BAD_REQUEST": 400,
         "UNAUTHORIZED": 401,
         "FORBIDDEN": 403,
@@ -98,3 +99,20 @@ def sample_user_data():
         "last_name": "User",
         "password": "testpassword",
     }
+
+
+@pytest_asyncio.fixture
+async def auth_headers(async_client: AsyncClient, sample_user_data):
+    """Create authentication headers for testing."""
+    # Register a user
+    await async_client.post("/api/v1/auth/register", json=sample_user_data)
+
+    # Login to get token
+    login_data = {
+        "username": sample_user_data["username"],
+        "password": sample_user_data["password"],
+    }
+    response = await async_client.post("/api/v1/auth/login", json=login_data)
+    token = response.json()["access_token"]
+
+    return {"Authorization": f"Bearer {token}"}

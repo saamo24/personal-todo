@@ -14,6 +14,7 @@ from app.models.user import User
 from app.models.todo import Todo
 
 from app.routes.auth import router as auth_router
+from app.routes.todo import router as todos_router
 
 logger = logging.getLogger(__name__)
 
@@ -101,6 +102,15 @@ def custom_openapi():
         }
     }
 
+    for path in openapi_schema["paths"]:
+        for method in openapi_schema["paths"][path]:
+            if method in ["get", "post", "put", "delete"]:
+                # Skip auth endpoints
+                if not path.startswith("/api/v1/auth"):
+                    openapi_schema["paths"][path][method]["security"] = [
+                        {"BearerAuth": []}
+                    ]
+
     app.openapi_schema = openapi_schema
     return app.openapi_schema
 
@@ -117,8 +127,8 @@ app.add_middleware(
 )
 
 # Include routers
-app.include_router(auth_router, prefix="/api/v1/auth")
-# app.include_router(todos_router, prefix="/api/v1/todos")
+app.include_router(auth_router, prefix="/api/v1")
+app.include_router(todos_router, prefix="/api/v1")
 
 
 # ----------------------

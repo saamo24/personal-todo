@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from app.core.db import AsyncDBSession
+from app.core.db import get_async_session
 from app.core.auth import get_current_user
 from app.schemas.user.user_schema import (
     RefreshTokenRequest,
@@ -12,10 +12,10 @@ from app.schemas.user.user_schema import (
 from app.service.user_service import UserService
 from app.models.user import User
 
-router = APIRouter(prefix="", tags=["auth"])
+router = APIRouter(prefix="/auth", tags=["auth"])
 
 
-async def get_user_service(session: AsyncDBSession):
+async def get_user_service(session=Depends(get_async_session)):
     return UserService(session)
 
 

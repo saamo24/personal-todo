@@ -1,4 +1,3 @@
-from typing import Optional
 from uuid import uuid4
 from sqlmodel import Field, SQLModel, Relationship
 from datetime import datetime
@@ -18,4 +17,4 @@ class User(SQLModel, table=True):
     hashed_password: str = Field(nullable=False)
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
-    todos: Optional[list["Todo"]] = Relationship(back_populates="owner")
+    todos: list["Todo"] | None = Relationship(back_populates="owner")
