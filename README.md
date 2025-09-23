@@ -59,34 +59,6 @@ OR copy the `.env.exmple`
 cp .env.example .env
 ```
 
-```bash
-# Database Configuration
-POSTGRES_USER=todo_user
-POSTGRES_PASSWORD=secure_password
-POSTGRES_DB=todo_db
-POSTGRES_HOST=db
-POSTGRES_PORT=5432
-
-# JWT Configuration
-SECRET_KEY=your-secret-key-here
-ACCESS_TOKEN_EXPIRE_MINUTES=60
-REFRESH_TOKEN_EXPIRE_DAYS=7
-ALGORITHM=HS256
-
-# Admin Configuration
-ADMIN_USERNAME=admin
-ADMIN_PASSWORD=admin_password
-
-# App Configuration
-DEBUG=false
-HOST=0.0.0.0
-PORT=8000
-LOG_LEVEL=INFO
-
-# Redis Configuration
-REDIS_URL=redis://redis:6379/0
-```
-
 ### 3. Start the Application
 
 Using Docker Compose:

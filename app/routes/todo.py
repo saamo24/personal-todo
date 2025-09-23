@@ -1,24 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Query
-from sqlalchemy.ext.asyncio import AsyncSession
 from datetime import datetime
+from app.deps import get_todo_service
 from app.schemas.todo.todo_schema import TodoCreate, TodoUpdate, TodoRead
 from app.service.todo_service import TodoService
-from app.service.cache_service import CacheService
-from app.core.auth import get_current_user
-from app.core.db import get_async_session
+from app.utils.auth import get_current_user
 
 router = APIRouter(prefix="/todo", tags=["todo"])
-
-
-async def get_cache_service():
-    return CacheService()
-
-
-async def get_todo_service(
-    session: AsyncSession = Depends(get_async_session),
-    cache: CacheService = Depends(get_cache_service),
-):
-    return TodoService(session, cache)
 
 
 @router.get("/", response_model=list[TodoRead])

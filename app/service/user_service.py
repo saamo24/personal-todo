@@ -1,9 +1,9 @@
 from datetime import timedelta
 from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.core.auth import create_access_token, verify_refresh_token
+from app.utils.auth import create_access_token, verify_refresh_token
 from app.repository.user_repository import UserRepository
-from app.core.security import (
+from app.utils.security import (
     create_refresh_token,
     verify_password,
     get_password_hash as hash_password,

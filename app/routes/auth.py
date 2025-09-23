@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from app.core.db import get_async_session
-from app.core.auth import get_current_user
+from app.deps import get_user_service
+from app.utils.auth import get_current_user
 from app.schemas.user.user_schema import (
     RefreshTokenRequest,
     Token,
@@ -13,10 +13,6 @@ from app.service.user_service import UserService
 from app.models.user import User
 
 router = APIRouter(prefix="/auth", tags=["auth"])
-
-
-async def get_user_service(session=Depends(get_async_session)):
-    return UserService(session)
 
 
 @router.post("/register", response_model=UserRead, status_code=status.HTTP_201_CREATED)
