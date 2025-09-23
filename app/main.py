@@ -13,6 +13,8 @@ from app.core.db import async_engine
 from app.models.user import User
 from app.models.todo import Todo
 
+from app.routes.auth import router as auth_router
+
 logger = logging.getLogger(__name__)
 
 
@@ -77,6 +79,34 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
+
+def custom_openapi():
+    if app.openapi_schema:
+        return app.openapi_schema
+
+    from fastapi.openapi.utils import get_openapi
+
+    openapi_schema = get_openapi(
+        title=app.title,
+        version=app.version,
+        description=app.description,
+        routes=app.routes,
+    )
+
+    openapi_schema["components"]["securitySchemes"] = {
+        "BearerAuth": {
+            "type": "http",
+            "scheme": "bearer",
+            "bearerFormat": "JWT",
+        }
+    }
+
+    app.openapi_schema = openapi_schema
+    return app.openapi_schema
+
+
+app.openapi = custom_openapi
+
 # Add CORS
 app.add_middleware(
     CORSMiddleware,
@@ -86,8 +116,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include routers (commented until implemented)
-# app.include_router(auth_router, prefix="/api/v1/auth")
+# Include routers
+app.include_router(auth_router, prefix="/api/v1/auth")
 # app.include_router(todos_router, prefix="/api/v1/todos")
 
 

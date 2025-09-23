@@ -39,8 +39,8 @@ format: command=ruff format .
 format: run-command
 
 # Database management
-DB_NAME=ek_construction_test_db
-DB_USER=ek_user
+DB_NAME=todo_db_test
+DB_USER=todo_user
 DB_PASSWORD=secure_password
 ADMIN_DB=postgres
 
@@ -64,17 +64,16 @@ drop-test-db:
 	@echo "Test database $(DB_NAME) dropped successfully"
 
 migrate-test-db:
-	docker compose run --rm -e POSTGRES_DB=$(DB_NAME) api alembic upgrade head
-
+	docker compose run --rm -e POSTGRES_DB=$(DB_NAME) api uv run alembic upgrade head
 # Tests
 run-tests:
-	docker compose run --rm -e POSTGRES_DB=$(DB_NAME) api pytest tests/ -v
+	docker compose run --rm -e POSTGRES_DB=$(DB_NAME) -e PYTHONPATH=/app api uv run pytest tests/ -v
 
 run-tests-coverage:
-	docker compose run --rm -e POSTGRES_DB=$(DB_NAME) api pytest tests/ --cov=app --cov-report=html --cov-report=term
+	docker compose run --rm -e POSTGRES_DB=$(DB_NAME) -e PYTHONPATH=/app api uv run pytest tests/ --cov=app --cov-report=html --cov-report=term
 
 quick-test: ensure-services
-	docker compose --env-file .env.test run --rm api pytest tests/ -v
+	docker compose --env-file .env.test run --rm -e PYTHONPATH=/app api pytest tests/ -v
 
 ensure-services:
 	@echo "Ensuring all services are running..."

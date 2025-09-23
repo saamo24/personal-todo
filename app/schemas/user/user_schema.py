@@ -14,8 +14,23 @@ class Token(BaseModel):
 
 
 class UserRead(BaseModel):
-    id: int
+    id: str
     first_name: str
     last_name: str
 
     model_config = {"from_attributes": True}
+
+
+class UserLogin(BaseModel):
+    username: str
+    password: str
+
+
+class UserLoginResponse(BaseModel):
+    access_token: str
+    refresh_token: str
+    token_type: str = "bearer"
+
+
+class RefreshTokenRequest(BaseModel):
+    refresh_token: str
