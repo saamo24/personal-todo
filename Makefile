@@ -69,12 +69,6 @@ migrate-test-db:
 run-tests:
 	docker compose run --rm -e POSTGRES_DB=$(DB_NAME) -e PYTHONPATH=/app api uv run pytest tests/ -v
 
-run-tests-coverage:
-	docker compose run --rm -e POSTGRES_DB=$(DB_NAME) -e PYTHONPATH=/app api uv run pytest tests/ --cov=app --cov-report=html --cov-report=term
-
-quick-test: ensure-services
-	docker compose --env-file .env.test run --rm -e PYTHONPATH=/app api pytest tests/ -v
-
 ensure-services:
 	@echo "Ensuring all services are running..."
 	docker compose up api db -d
@@ -86,8 +80,6 @@ ensure-services:
 	@echo "All services are ready"
 
 tests: ensure-services create-test-db migrate-test-db run-tests drop-test-db
-
-tests-coverage: ensure-services create-test-db migrate-test-db run-tests-coverage drop-test-db
 
 # Development helpers
 shell: command=bash
